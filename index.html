@@ -2,105 +2,296 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Aaditya Singh | Java Backend Developer</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aaditya Singh | Python Developer</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #0f0f0f;
+      color: #ffffff;
+    }
+
+    header {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(10px);
+    }
+
+    nav ul {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      list-style: none;
+      padding: 15px 0;
+    }
+
+    nav ul li {
+      margin: 0 18px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #38bdf8;
+    }
+
+    .download-btn {
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      padding: 8px 16px;
+      border-radius: 25px;
+      font-size: 0.9rem;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: radial-gradient(circle at top, #1e293b, #020617);
+      padding-top: 80px;
+    }
+
+    .hero-content {
+      animation: fadeUp 1.2s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .profile-img {
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 20px;
+      border: 4px solid #38bdf8;
+    }
+
+    .hero h1 {
+      font-size: 3.2rem;
+      font-weight: 700;
+    }
+
+    .hero p {
+      margin: 15px 0 25px;
+      color: #cbd5f5;
+      font-size: 1.1rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      border-radius: 30px;
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      color: white;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(56, 189, 248, 0.4);
+    }
+
+    section {
+      padding: 90px 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 2.4rem;
+      margin-bottom: 40px;
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    #about p {
+      text-align: center;
+      color: #cbd5f5;
+      max-width: 750px;
+      margin: auto;
+      font-size: 1.05rem;
+    }
+
+    #projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .project-card {
+      background: linear-gradient(145deg, #020617, #111827);
+      padding: 25px;
+      border-radius: 18px;
+      transition: 0.4s;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    }
+
+    .project-card h3 {
+      margin-bottom: 10px;
+      color: #38bdf8;
+    }
+
+    .project-card p {
+      font-size: 0.95rem;
+      color: #cbd5f5;
+    }
+
+    .project-card a {
+      display: inline-block;
+      margin-top: 15px;
+      color: #6366f1;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    #internship p {
+      text-align: center;
+      color: #cbd5f5;
+      max-width: 700px;
+      margin: auto;
+    }
+
+    form {
+      max-width: 600px;
+      margin: auto;
+      background: #020617;
+      padding: 35px;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    form input, form textarea {
+      width: 100%;
+      margin-top: 8px;
+      margin-bottom: 18px;
+      padding: 12px;
+      background: #111827;
+      border: none;
+      border-radius: 10px;
+      color: white;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 0;
+      background: #020617;
+      color: #94a3b8;
+    }
+  </style>
 </head>
 <body>
 
-  <!-- Navigation -->
-  <header>
-    <nav>
-      <ul>
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#contact">Contact</a></li>
-        <li><a href="mailto:aadityacool7787@gmail.com">Hire Me</a></li>
-        <li><a href="Resume.pdf" download class="download-btn">Download Resume</a></li>
-      </ul>
-    </nav>
-  </header>
+<header>
+  <nav>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="mailto:aadityacool7787@gmail.com">Hire Me</a></li>
+      <li><a href="Resume.pdf" class="download-btn" download>Resume</a></li>
+    </ul>
+  </nav>
+</header>
 
-  <!-- Home Section -->
-  <section id="home" class="hero">
-    <div class="hero-content">
-      <img src="Aaditya.jpg" alt="Aaditya Singh" class="profile-img" />
-      <h1>Aaditya Singh</h1>
-      <p>Computer Science Student | Aspiring Java Backend Developer</p>
-      <a href="#contact" class="btn">Write Your Message</a>
-    </div>
-  </section>
+<section id="home" class="hero">
+  <div class="hero-content">
+    <img src="Aaditya.jpg" class="profile-img" alt="Aaditya Singh">
+    <h1>Aaditya Singh</h1>
+    <p>Computer Science Student • Aspiring Python Developer</p>
+    <a href="#contact" class="btn">Write Your Message</a>
+  </div>
+</section>
 
-  <!-- About Section -->
-  <section id="about">
-    <h2>About Me</h2>
-    <p>
-      I am a motivated B.Tech Computer Science student with strong knowledge of Java, Object-Oriented Programming, and Data Structures & Algorithms.
-      I aspire to become a skilled Java Backend Developer and build robust, scalable systems.
-    </p>
-  </section>
+<section id="about">
+  <h2>About Me</h2>
+  <p>
+    I am a B.Tech Computer Science student with strong foundations in Java, OOP, and Data Structures & Algorithms.
+    My goal is to work as a Python Developer and contribute to scalable, real-world systems.
+  </p>
+</section>
 
-  <!-- Projects Section -->
-  <section id="projects">
-    <h2>Projects</h2>
-
+<section>
+  <h2>Projects</h2>
+  <div id="projects">
     <div class="project-card">
-      <h3>Bank Management System (Java)</h3>
-      <p>OOP-based banking application to manage deposit, withdrawal, and balance operations.</p>
-      <a href="https://github.com/Aadityacool" target="_blank">GitHub</a>
+      <h3>Bank Management System</h3>
+      <p>Java-based OOP application for managing accounts, deposits, and withdrawals.</p>
+      <a href="https://github.com/Aadityacool" target="_blank">View on GitHub</a>
     </div>
 
     <div class="project-card">
-      <h3>To-Do List App (Python)</h3>
-      <p>Simple CLI-based task manager using lists and file I/O in Python.</p>
-      <a href="https://github.com/Aadityacool" target="_blank">GitHub</a>
+      <h3>To-Do List App</h3>
+      <p>CLI-based task manager using Python with file handling.</p>
+      <a href="https://github.com/Aadityacool" target="_blank">View on GitHub</a>
     </div>
 
     <div class="project-card">
-      <h3>Calculator App (Python)</h3>
-      <p>Basic calculator app performing arithmetic operations like add, subtract, multiply, and divide.</p>
-      <a href="https://github.com/Aadityacool" target="_blank">GitHub</a>
+      <h3>Calculator App</h3>
+      <p>Python calculator supporting all basic arithmetic operations.</p>
+      <a href="https://github.com/Aadityacool" target="_blank">View on GitHub</a>
     </div>
 
     <div class="project-card">
-      <h3>Password Generator (Python)</h3>
-      <p>Random password generator using Python’s string and random libraries for secure password creation.</p>
-      <a href="https://github.com/Aadityacool" target="_blank">GitHub</a>
+      <h3>Password Generator</h3>
+      <p>Secure random password generator using Python libraries.</p>
+      <a href="https://github.com/Aadityacool" target="_blank">View on GitHub</a>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- Internship Section -->
-  <section id="internship">
-    <h2>Internship</h2>
-    <p>
-      <strong>Python Developer Intern</strong> at CODSOFT (Remote, 1 Month)<br/>
-      While this internship helped me improve problem-solving and scripting skills, my primary focus is on Java-based backend development.
-    </p>
-  </section>
+<section id="internship">
+  <h2>Internship</h2>
+  <p>
+    <strong>Python Developer Intern – CODSOFT</strong><br>
+    Remote • 1 Month<br><br>
+    Improved problem-solving skills and scripting experience while focusing long-term on Python development.
+  </p>
+</section>
 
-  <!-- Contact Section -->
-  <section id="contact">
-    <h2>Contact Me</h2>
-    <form action="mailto:aadityacool7787@gmail.com" method="post" enctype="text/plain">
-      <label for="name">Your Name:</label>
-      <input type="text" id="name" name="name" required>
+<section id="contact">
+  <h2>Contact Me</h2>
+  <form action="mailto:aadityacool7787@gmail.com" method="post" enctype="text/plain">
+    <input type="text" name="name" placeholder="Your Name" required>
+    <input type="email" name="email" placeholder="Your Email" required>
+    <textarea rows="5" name="message" placeholder="Your Message" required></textarea>
+    <button type="submit" class="btn">Send Message</button>
+  </form>
+</section>
 
-      <label for="email">Your Email:</label>
-      <input type="email" id="email" name="email" required>
-
-      <label for="message">Your Message:</label>
-      <textarea id="message" name="message" rows="5" required></textarea>
-
-      <button type="submit" class="btn">Send Message</button>
-    </form>
-  </section>
-
-  <!-- Footer -->
-  <footer>
-    <p>&copy; 2025 Aaditya Singh | Jaipur, India</p>
-  </footer>
+<footer>
+  <p>© 2025 Aaditya Singh • Jaipur, India</p>
+</footer>
 
 </body>
 </html>
